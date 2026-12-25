@@ -9,6 +9,14 @@ brew install d-daemon/tap/gitignore-cli
 This also installs shell completions and man pages. Using the full name tells Homebrew to trust this
 formula only, not the whole tap.
 
+## mise
+
+```sh
+mise use -g github:d-daemon/gitignore-cli
+```
+
+`mise` installs `gi` from this repository. Drop `-g` to install it only for the current project.
+
 ## Cargo
 
 ```sh

@@ -24,6 +24,7 @@ gi python macos
 ```sh
 brew install d-daemon/tap/gitignore-cli    # macOS and Linux
 cargo install gitignore-cli --locked       # needs Rust 1.88+ and a C compiler
+mise use -g github:d-daemon/gitignore-cli  # with mise
 ```
 
 Binaries for macOS, Linux and Windows are on the
