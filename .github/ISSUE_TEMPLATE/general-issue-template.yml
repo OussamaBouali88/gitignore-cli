@@ -1,0 +1,11 @@
+name: General issue template
+description: Create a new issue from scratch
+labels:
+  - question
+body:
+  - type: textarea
+    attributes:
+      label: Issue details
+      description: Provide the details of your issue.
+    validations:
+      required: true

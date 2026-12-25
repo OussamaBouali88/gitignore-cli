@@ -1,0 +1,26 @@
+name: Documentation issue
+description: Create a report to help us improve
+labels:
+  - documentation
+body:
+  - type: textarea
+    attributes:
+      label: Links or command line
+      description: What do you want to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: Issue or suggested improvement
+      description: Describe the issue you found or the improvement you suggest.
+    validations:
+      required: true
+
+  - type: checkboxes
+    attributes:
+      label: Are you willing to work on and submit a PR to address the issue?
+      description: This is not required, but we are happy to guide you in the contribution process.
+      options:
+        - label: Yes, I am willing to submit a PR!
+
