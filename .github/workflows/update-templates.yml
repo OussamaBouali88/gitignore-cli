@@ -1,0 +1,49 @@
+name: Update templates
+
+on:
+  schedule:
+    - cron: "17 6 1 1,4,7,10 *" # quarterly
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-templates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: ./scripts/update-templates.sh
+      - id: change
+        run: |
+          if git diff --quiet -- vendor; then
+            echo "changed=false" >>"$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >>"$GITHUB_OUTPUT"
+            commit=$(gzip -dc vendor/templates.tar.gz | head -c 1024 | git get-tar-commit-id)
+            echo "commit=$commit" >>"$GITHUB_OUTPUT"
+          fi
+      - if: steps.change.outputs.changed == 'true'
+        run: |
+          cargo test --locked
+          ./scripts/verify-templates.sh
+      - if: steps.change.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: update-templates
+          add-paths: vendor
+          commit-message: Update templates to github/gitignore ${{ steps.change.outputs.commit }}
+          title: Update templates
+          body: |
+            Rebuilds `vendor/templates.tar.gz` from
+            [github/gitignore@${{ steps.change.outputs.commit }}](https://github.com/github/gitignore/commit/${{ steps.change.outputs.commit }}).
+
+            Tests and `scripts/verify-templates.sh` passed. Choose **Approve workflows to run** to start CI.

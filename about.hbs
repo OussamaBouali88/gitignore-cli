@@ -1,0 +1,16 @@
+Third-party software included in the gi binary.
+
+The .gitignore templates come from https://github.com/github/gitignore and are
+released under CC0-1.0.
+{{#each licenses}}
+
+================================================================================
+{{{name}}}
+
+Used by:
+{{#each used_by}}
+  {{crate.name}} {{crate.version}}
+{{/each}}
+
+{{{text}}}
+{{/each}}
